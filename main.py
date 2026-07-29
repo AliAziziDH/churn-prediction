@@ -8,7 +8,7 @@ from src.data_loader import get_clean_encoded_data
 from src.preprocessor import split_data, scale_features
 from src.models import get_baseline_models
 from src.evaluator import compare_models
-from src.visualizer import plot_comparison
+from src.visualizer import plot_comparison, plot_feature_importance
 
 def main():
     """Run the entire pipeline."""
@@ -57,5 +57,28 @@ def main():
     best_time = results_df.loc[results_df['Train Time (s)'].idxmin(), 'Model']
     print(f"- Fastest model: {best_time} ({results_df['Train Time (s)'].min():.2f}s)")
 
+        # 7. Feature Importance (for the best model if it's tree-based)
+    print("\n" + "="*70)
+    print("📊 Feature Importance Analysis")
+    print("="*70)
+    
+    # Find the best tree-based model (Random Forest or XGBoost)
+    best_tree_model = None
+    best_tree_name = None
+    for name, config in models.items():
+        if name in ["Random Forest", "XGBoost", "Decision Tree"]:
+            if best_tree_model is None:
+                best_tree_model = config["model"]
+                best_tree_name = name
+                break
+    
+    if best_tree_model is not None and hasattr(best_tree_model, 'feature_importances_'):
+        # Get feature names from the training data
+        feature_names = X_train.columns.tolist()
+        plot_feature_importance(best_tree_model, feature_names)
+        print(f"✅ Feature importance calculated using '{best_tree_name}'")
+    else:
+        print("⚠️ No tree-based model available for feature importance.")
+        
 if __name__ == "__main__":
     main()
