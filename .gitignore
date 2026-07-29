@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Output files (اگر می‌خواهی عکس و CSV در گیت‌هاب باشند، این خطوط را پاک کن یا کامنت کن)
+# model_comparison.png
+# results.csv
+
+# OS
+.DS_Store
+Thumbs.db
