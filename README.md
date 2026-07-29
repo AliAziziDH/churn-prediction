@@ -38,6 +38,22 @@ The table below shows the performance of all models on the test set:
 ### Comparison Chart
 ![Model Comparison](model_comparison.png)
 
+## 📊 Feature Importance Analysis
+
+To understand which factors most strongly influence customer churn, we analyzed feature importance using the **Random Forest** model. The top 15 features are shown below:
+
+![Feature Importance](feature_importance.png)
+
+### Key Insights:
+- **Tenure** (months the customer has been with the company) is the most important predictor — longer-tenured customers are less likely to churn.
+- **MonthlyCharges** and **TotalCharges** are also highly influential, indicating that pricing plays a major role in churn decisions.
+- **Contract type** (e.g., month-to-month vs. one-year) is another critical factor, suggesting that customers on short-term contracts are more likely to leave.
+- Features related to **online security** and **tech support** show moderate importance, highlighting the value of customer support services.
+
+These insights can guide business strategies:
+- Offer loyalty rewards or discounts to long-term customers.
+- Provide incentives for customers to switch from month-to-month to annual contracts.
+- Improve customer support and security features to reduce churn.
 ---
 
 ## 🗂️ Project Structure
