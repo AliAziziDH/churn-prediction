@@ -41,21 +41,24 @@ The table below shows the performance of all models on the test set:
 ---
 
 ## 🗂️ Project Structure
+
+```
 churn-prediction/
 │
 ├── src/
-│ ├── init.py # Package initializer
-│ ├── data_loader.py # Load & clean data
-│ ├── preprocessor.py # Train/test split & scaling
-│ ├── models.py # Model definitions & Optuna optimization
-│ ├── evaluator.py # Model evaluation & comparison
-│ └── visualizer.py # Plot comparison charts
+│   ├── __init__.py              # Package initializer
+│   ├── data_loader.py           # Load & clean data
+│   ├── preprocessor.py          # Train/test split & scaling
+│   ├── models.py                # Model definitions & Optuna optimization
+│   ├── evaluator.py             # Model evaluation & comparison
+│   └── visualizer.py            # Plot comparison charts
 │
-├── main.py # Main entry point
-├── requirements.txt # Dependencies
-├── model_comparison.png # Output chart
-├── .gitignore # Ignored files
-└── README.md # Documentation
+├── main.py                      # Main entry point
+├── requirements.txt             # Dependencies
+├── model_comparison.png         # Output chart
+├── .gitignore                   # Ignored files
+└── README.md                    # Documentation
+```
 
 ---
 
